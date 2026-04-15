@@ -12,14 +12,14 @@ app.get("/", async (req, res) => {
     const response = await axios.get(URL, {
       headers: {
         "User-Agent":
-          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
-      },
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+      }
     });
 
     const $ = cheerio.load(response.data);
     const results = [];
 
-    $(".css-1sw7q4x").each((i, el) => {
+    $(".css-1apmciz").each((i, el) => {
       const title = $(el).find("h6").text().trim();
       const link = $(el).find("a").attr("href");
       const location = $(el).find(".css-1a4brun").text().trim();
@@ -40,7 +40,7 @@ app.get("/", async (req, res) => {
           title,
           link: link?.startsWith("http") ? link : "https://www.olx.pl" + link,
           location,
-          description,
+          description
         });
       }
     });
