@@ -19,21 +19,24 @@ app.get("/", async (req, res) => {
     const $ = cheerio.load(response.data);
     const results = [];
 
-    $(".css-1apmciz").each((i, el) => {
+    // NOWY selektor ogłoszeń
+    $("div[data-testid='l-card']").each((i, el) => {
       const title = $(el).find("h6").text().trim();
       const link = $(el).find("a").attr("href");
-      const location = $(el).find(".css-1a4brun").text().trim();
-      const description = $(el).find(".css-1a4brun + p").text().trim();
+      const location = $(el).find("p[data-testid='location-date']").text().trim();
+      const description = $(el).find("div[data-testid='ad-description']").text().trim();
 
       const text = (title + " " + description).toLowerCase();
+
+      // Filtr: tylko ogłoszenia, gdzie klient SZUKA elektryka
       const isClientLooking =
         text.includes("szukam") ||
         text.includes("zlecę") ||
         text.includes("zlece") ||
         text.includes("potrzebuję") ||
         text.includes("potrzebuje") ||
-        text.includes("elektryk") ||
-        text.includes("instalacja");
+        text.includes("elektryk potrzebny") ||
+        text.includes("instalacja do wykonania");
 
       if (isClientLooking) {
         results.push({
